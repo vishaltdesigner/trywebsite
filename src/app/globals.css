@@ -2,25 +2,186 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --surface: #f6f6f4;
+  --surface-2: #efefec;
+  --ink: #0d0d0f;
+  --foreground: #111111;
+  --muted-foreground: #6b6b6b;
+  --border: rgba(17, 17, 17, 0.1);
+  --border-strong: rgba(17, 17, 17, 0.18);
+
+  --primary: #181b5e;
+  --primary-light: #33379e;
+  --primary-foreground: #ffffff;
+  --secondary: #2447a8;
+  --accent: #38bdf8;
+  --accent-soft: #bae6fd;
+  --accent-foreground: #06232f;
+  --orange: #f9640c;
+  --orange-soft: #ffedd9;
+  --orange-foreground: #ffffff;
+  --destructive: #ef4444;
+  --ring: #181b5e;
+
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-orange: var(--orange);
+  --color-orange-soft: var(--orange-soft);
+  --color-orange-foreground: var(--orange-foreground);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-marquee-fast: marquee 18s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--background);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Scopes an "impact" dark section: descendants using bg-background /
+   text-foreground / border-border automatically flip to the dark palette. */
+.section-dark {
+  --background: var(--ink);
+  --surface: #16161a;
+  --surface-2: #1e1e24;
+  --foreground: #ffffff;
+  --muted-foreground: rgba(255, 255, 255, 0.65);
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  color-scheme: dark;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-hero {
+  font-size: clamp(2.75rem, 3.6vw + 2rem, 7.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.text-display {
+  font-size: clamp(2.25rem, 1.8vw + 1.7rem, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Custom cursor: applied only after JS confirms a fine pointer + mounts the cursor */
+.cursor-none-active,
+.cursor-none-active * {
+  cursor: none !important;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
 }
