@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import gsap from "gsap";
 import {
   Bot,
@@ -13,7 +13,6 @@ import {
   Search,
   Target,
   Megaphone,
-  TrendingUp,
   Share2,
   Database,
   ArrowUpRight,
@@ -98,13 +97,6 @@ const SERVICES: Service[] = [
     gradient: "linear-gradient(140deg, #2447a8, #f9640c)",
   },
   {
-    icon: TrendingUp,
-    name: "Digital Marketing",
-    description: "Full-funnel strategy that unifies every channel into one growth engine.",
-    category: "Growth & Operations",
-    gradient: "linear-gradient(140deg, #181b5e, #ffedd9)",
-  },
-  {
     icon: Share2,
     name: "Social Media Marketing",
     description: "Always-on content calendars that build audiences worth having.",
@@ -156,6 +148,37 @@ function ServiceRow({ service, index }: { service: Service; index: number }) {
   );
 }
 
+function ServiceRowMotion({
+  service,
+  index,
+  onHover,
+}: {
+  service: Service;
+  index: number;
+  onHover: (service: Service) => void;
+}) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: rowRef,
+    offset: ["start end", "end start"],
+  });
+  const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.35, 1, 0.35]);
+
+  return (
+    <motion.div
+      ref={rowRef}
+      style={{ opacity }}
+      initial={{ y: 16 }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.5, delay: (index % 6) * 0.04, ease: [0.16, 1, 0.3, 1] }}
+      onMouseEnter={() => onHover(service)}
+    >
+      <ServiceRow service={service} index={index} />
+    </motion.div>
+  );
+}
+
 export function ServicesList() {
   const containerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -185,7 +208,7 @@ export function ServicesList() {
               Services
             </span>
             <h2 className="mt-4 text-display font-display font-semibold tracking-tight">
-              Twelve disciplines,
+              Eleven disciplines,
               <br />
               one growth engine.
             </h2>
@@ -219,16 +242,7 @@ export function ServicesList() {
 
           <div className="border-t border-border">
             {SERVICES.map((service, i) => (
-              <motion.div
-                key={service.name}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.5, delay: (i % 6) * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                onMouseEnter={() => setHovered(service)}
-              >
-                <ServiceRow service={service} index={i} />
-              </motion.div>
+              <ServiceRowMotion key={service.name} service={service} index={i} onHover={setHovered} />
             ))}
           </div>
         </div>
