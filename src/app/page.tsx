@@ -20,9 +20,9 @@ export default function Home() {
       <main>
         <Hero />
         <Clients />
+        <CaseStudies />
         <About />
         <ServicesList />
-        <CaseStudies />
         <AIAutomationDeepDive />
         <ProcessTimeline />
         <Statistics />
