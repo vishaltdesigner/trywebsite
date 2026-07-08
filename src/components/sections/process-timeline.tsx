@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Search, Rocket, ChartLine, TrendingUp, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
+import { TiltCard } from "@/components/ui/tilt-card";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -126,7 +127,9 @@ export function ProcessTimeline() {
         >
           {STEPS.map((step) => (
             <div key={step.number} className="snap-center md:snap-align-none">
-              <StepCard step={step} />
+              <TiltCard radius="2rem" maxTilt={7}>
+                <StepCard step={step} />
+              </TiltCard>
             </div>
           ))}
           <div className="w-6 shrink-0 md:hidden" aria-hidden="true" />

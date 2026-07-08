@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
+import { GelBlob } from "@/components/ui/gel-blob";
 
 interface CaseStudy {
   name: string;
@@ -21,7 +22,17 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function CaseStudies() {
   return (
-    <section id="case-studies" className="section-dark relative bg-background py-24 md:py-32">
+    <section
+      id="case-studies"
+      className="section-dark relative isolate overflow-hidden bg-background py-24 md:py-32"
+    >
+      <GelBlob
+        className="-left-32 top-0 hidden lg:block"
+        size={460}
+        blur={90}
+        opacity={0.35}
+        colors={["#38bdf8", "#f9640c"]}
+      />
       <div className="mx-auto max-w-7xl px-6">
         <Reveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -40,6 +51,7 @@ export function CaseStudies() {
               key={study.name}
               href="#contact"
               data-cursor-hover
+              data-cursor-text="View case"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}

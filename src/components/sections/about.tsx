@@ -1,8 +1,16 @@
 import { Reveal } from "@/components/ui/reveal";
+import { GelBlob } from "@/components/ui/gel-blob";
 
 export function About() {
   return (
-    <section id="about" className="relative bg-background py-24 md:py-32">
+    <section id="about" className="relative isolate bg-background py-24 md:py-32">
+      <GelBlob
+        className="-right-32 top-10 hidden lg:block"
+        size={460}
+        blur={70}
+        opacity={0.28}
+        colors={["#f9640c", "#181b5e"]}
+      />
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-8">

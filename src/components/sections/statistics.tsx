@@ -1,5 +1,6 @@
 import { NumberTicker } from "@/components/ui/number-ticker";
 import { Reveal } from "@/components/ui/reveal";
+import { GelBlob } from "@/components/ui/gel-blob";
 
 const STATS = [
   { value: 4.2, decimals: 1, suffix: "x", label: "Avg. organic traffic growth" },
@@ -10,7 +11,14 @@ const STATS = [
 
 export function Statistics() {
   return (
-    <section id="statistics" className="relative border-y border-border bg-surface py-20">
+    <section id="statistics" className="relative isolate overflow-hidden border-y border-border bg-surface py-20">
+      <GelBlob
+        className="left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block"
+        size={620}
+        blur={100}
+        opacity={0.18}
+        colors={["#181b5e", "#38bdf8"]}
+      />
       <div className="mx-auto max-w-6xl px-6">
         <Reveal className="mx-auto max-w-xl text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.25em] text-orange">
