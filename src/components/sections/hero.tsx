@@ -7,6 +7,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/ui/magnetic";
+import { GelBlob } from "@/components/ui/gel-blob";
 import { BackgroundVideo } from "@/components/ui/background-video";
 import { staggerContainer, staggerItem } from "@/components/ui/reveal";
 import { IMAGES, VIDEOS, unsplashUrl } from "@/lib/images";
@@ -53,8 +54,15 @@ export function Hero() {
       id="top"
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="relative overflow-hidden bg-background pt-40 pb-20 md:pt-48"
+      className="relative isolate overflow-hidden bg-background pt-40 pb-20 md:pt-48"
     >
+      <GelBlob
+        className="-left-40 -top-20 hidden md:block"
+        size={520}
+        blur={80}
+        opacity={0.3}
+        colors={["#38bdf8", "#181b5e"]}
+      />
       {!prefersReducedMotion && (
         <div className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-full max-w-2xl opacity-90 lg:block">
           <FloatingShapes />
@@ -121,6 +129,7 @@ export function Hero() {
               </Magnetic>
               <a
                 href="#case-studies"
+                data-cursor-text="View"
                 className="focus-ring text-sm font-semibold text-foreground underline decoration-orange decoration-2 underline-offset-4"
               >
                 See our work

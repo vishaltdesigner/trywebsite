@@ -152,15 +152,21 @@ body {
 }
 
 .text-hero {
-  font-size: clamp(2.75rem, 3.6vw + 2rem, 7.5rem);
-  line-height: 0.96;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.75rem, 5.4vw + 2rem, 9.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
 }
 
 .text-display {
-  font-size: clamp(2.25rem, 1.8vw + 1.7rem, 4rem);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.25rem, 2.6vw + 1.7rem, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+/* Sparing accent utility — hollow/outlined type for oversized display use only. */
+.text-ghost {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(17, 17, 17, 0.16);
 }
 
 .focus-ring {

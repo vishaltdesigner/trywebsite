@@ -5,6 +5,7 @@ import { motion, type PanInfo } from "framer-motion";
 import { Quote, ArrowLeft, ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { Magnetic } from "@/components/ui/magnetic";
+import { GelBlob } from "@/components/ui/gel-blob";
 
 const TESTIMONIALS = [
   {
@@ -62,7 +63,14 @@ export function Testimonials() {
   };
 
   return (
-    <section id="testimonials" className="relative py-24 md:py-32">
+    <section id="testimonials" className="relative isolate overflow-hidden py-24 md:py-32">
+      <GelBlob
+        className="left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block"
+        size={560}
+        blur={95}
+        opacity={0.22}
+        colors={["#38bdf8", "#181b5e"]}
+      />
       <Reveal className="mx-auto max-w-2xl px-6 text-center">
         <span className="text-xs font-semibold uppercase tracking-[0.25em] text-orange">
           Client Voices

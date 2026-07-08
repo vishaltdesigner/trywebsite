@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useMemo, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import gsap from "gsap";
 import {
   Bot,
@@ -13,13 +13,13 @@ import {
   Search,
   Target,
   Megaphone,
-  TrendingUp,
   Share2,
   Database,
   ArrowUpRight,
   type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
+import { GelBlob, generateBlobPath } from "@/components/ui/gel-blob";
 
 interface Service {
   icon: LucideIcon;
@@ -98,13 +98,6 @@ const SERVICES: Service[] = [
     gradient: "linear-gradient(140deg, #2447a8, #f9640c)",
   },
   {
-    icon: TrendingUp,
-    name: "Digital Marketing",
-    description: "Full-funnel strategy that unifies every channel into one growth engine.",
-    category: "Growth & Operations",
-    gradient: "linear-gradient(140deg, #181b5e, #ffedd9)",
-  },
-  {
     icon: Share2,
     name: "Social Media Marketing",
     description: "Always-on content calendars that build audiences worth having.",
@@ -125,6 +118,7 @@ function ServiceRow({ service, index }: { service: Service; index: number }) {
     <a
       href="#contact"
       data-cursor-hover
+      data-cursor-text="Enquire"
       className="group focus-ring block border-b border-border py-6 md:py-8"
     >
       <div className="flex items-center justify-between gap-6">
@@ -156,11 +150,49 @@ function ServiceRow({ service, index }: { service: Service; index: number }) {
   );
 }
 
+function ServiceRowMotion({
+  service,
+  index,
+  onHover,
+}: {
+  service: Service;
+  index: number;
+  onHover: (service: Service) => void;
+}) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: rowRef,
+    offset: ["start end", "end start"],
+  });
+  const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.35, 1, 0.35]);
+
+  return (
+    <motion.div
+      ref={rowRef}
+      style={{ opacity }}
+      initial={{ y: 16 }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.5, delay: (index % 6) * 0.04, ease: [0.16, 1, 0.3, 1] }}
+      onMouseEnter={() => onHover(service)}
+    >
+      <ServiceRow service={service} index={index} />
+    </motion.div>
+  );
+}
+
 export function ServicesList() {
   const containerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState<Service | null>(null);
   const quickPos = useRef<{ x: (v: number) => void; y: (v: number) => void } | null>(null);
+  const blobClips = useMemo(
+    () =>
+      [0.6, 3.1, 5.4, 0.6].map((seed) =>
+        `path('${generateBlobPath(seed, { cx: 120, cy: 88, baseRadius: 75, points: 8 })}')`,
+      ),
+    [],
+  );
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!panelRef.current) return;
@@ -177,7 +209,14 @@ export function ServicesList() {
   };
 
   return (
-    <section id="services" className="relative bg-background py-24 md:py-32">
+    <section id="services" className="relative isolate overflow-hidden bg-background py-24 md:py-32">
+      <GelBlob
+        className="-right-24 bottom-0 hidden lg:block"
+        size={480}
+        blur={80}
+        opacity={0.22}
+        colors={["#181b5e", "#38bdf8"]}
+      />
       <div className="mx-auto max-w-7xl px-6">
         <Reveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -185,7 +224,7 @@ export function ServicesList() {
               Services
             </span>
             <h2 className="mt-4 text-display font-display font-semibold tracking-tight">
-              Twelve disciplines,
+              Eleven disciplines,
               <br />
               one growth engine.
             </h2>
@@ -202,9 +241,15 @@ export function ServicesList() {
           onMouseLeave={() => setHovered(null)}
           className="relative mt-14"
         >
-          <div
+          <motion.div
             ref={panelRef}
-            className="pointer-events-none absolute left-0 top-0 z-10 hidden h-40 w-56 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl shadow-xl transition-opacity duration-200 lg:block"
+            className="pointer-events-none absolute left-0 top-0 z-10 hidden h-44 w-60 -translate-x-1/2 -translate-y-1/2 shadow-xl transition-opacity duration-200 lg:block"
+            animate={{ clipPath: hovered ? blobClips : blobClips[0] }}
+            transition={
+              hovered
+                ? { duration: 7, repeat: Infinity, ease: "easeInOut" }
+                : { duration: 0.3 }
+            }
             style={{
               opacity: hovered ? 1 : 0,
               background: hovered?.gradient,
@@ -215,20 +260,11 @@ export function ServicesList() {
                 <hovered.icon className="h-10 w-10 text-white/90" strokeWidth={1.5} />
               </div>
             )}
-          </div>
+          </motion.div>
 
           <div className="border-t border-border">
             {SERVICES.map((service, i) => (
-              <motion.div
-                key={service.name}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.5, delay: (i % 6) * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                onMouseEnter={() => setHovered(service)}
-              >
-                <ServiceRow service={service} index={i} />
-              </motion.div>
+              <ServiceRowMotion key={service.name} service={service} index={i} onHover={setHovered} />
             ))}
           </div>
         </div>

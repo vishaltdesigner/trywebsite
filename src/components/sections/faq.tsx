@@ -5,6 +5,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Reveal } from "@/components/ui/reveal";
+import { GelBlob } from "@/components/ui/gel-blob";
 
 const FAQS = [
   {
@@ -36,10 +37,17 @@ const FAQS = [
 
 export function FAQ() {
   return (
-    <section id="faq" className="relative mx-auto max-w-7xl px-6 py-24 md:py-32">
+    <section id="faq" className="relative isolate mx-auto max-w-7xl overflow-hidden px-6 py-24 md:py-32">
       <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16">
         <Reveal>
           <div className="md:sticky md:top-32">
+            <GelBlob
+              className="-left-24 -top-16 hidden lg:block"
+              size={340}
+              blur={70}
+              opacity={0.25}
+              colors={["#f9640c", "#38bdf8"]}
+            />
             <span className="text-xs font-semibold uppercase tracking-[0.25em] text-orange">
               FAQ
             </span>

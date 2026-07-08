@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { Bot, MessageCircle, RefreshCcw, Clock, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
+import { GelBlob } from "@/components/ui/gel-blob";
+import { TiltCard } from "@/components/ui/tilt-card";
 
 interface Capability {
   icon: LucideIcon;
@@ -101,13 +103,13 @@ export function AIAutomationDeepDive() {
 
         <div className="hidden md:block">
           <div className="sticky top-32 h-[420px]">
-            <div className="relative h-full overflow-hidden rounded-[2rem] border border-border bg-surface p-10">
-              <div
-                className="pointer-events-none absolute inset-0 opacity-70"
-                style={{
-                  background:
-                    "radial-gradient(60% 60% at 30% 20%, rgba(56,189,248,0.14), transparent 70%), radial-gradient(50% 50% at 80% 80%, rgba(249,100,12,0.08), transparent 70%)",
-                }}
+            <TiltCard radius="2rem" maxTilt={5} className="h-full border border-border bg-surface p-10">
+              <GelBlob
+                className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+                size={340}
+                blur={60}
+                opacity={0.5}
+                colors={["#38bdf8", "#f9640c"]}
               />
               <AnimatePresence mode="wait">
                 <motion.div
@@ -142,7 +144,7 @@ export function AIAutomationDeepDive() {
                   />
                 ))}
               </div>
-            </div>
+            </TiltCard>
           </div>
         </div>
       </div>

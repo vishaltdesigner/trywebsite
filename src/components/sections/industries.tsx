@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
+import { GelBlob } from "@/components/ui/gel-blob";
 
 interface Industry {
   icon: LucideIcon;
@@ -30,7 +31,14 @@ const INDUSTRIES: Industry[] = [
 
 export function Industries() {
   return (
-    <section id="industries" className="relative bg-background py-24 md:py-32">
+    <section id="industries" className="relative isolate overflow-hidden bg-background py-24 md:py-32">
+      <GelBlob
+        className="-right-28 bottom-0 hidden lg:block"
+        size={440}
+        blur={85}
+        opacity={0.2}
+        colors={["#f9640c", "#38bdf8"]}
+      />
       <div className="mx-auto max-w-7xl px-6">
         <Reveal className="max-w-2xl">
           <span className="text-xs font-semibold uppercase tracking-[0.25em] text-orange">
@@ -45,10 +53,12 @@ export function Industries() {
           {INDUSTRIES.map((industry, i) => (
             <Reveal key={industry.name} delay={(i % 4) * 0.06}>
               <div className="group flex h-full flex-col gap-4 border-b border-r border-border p-8 transition-colors duration-300 hover:bg-surface">
-                <industry.icon
-                  className="h-6 w-6 text-muted-foreground/50 grayscale transition-all duration-300 group-hover:scale-110 group-hover:text-primary group-hover:grayscale-0"
-                  strokeWidth={1.5}
-                />
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-2 text-muted-foreground/50 transition-all duration-500 ease-out group-hover:rotate-[8deg] group-hover:rounded-[28%] group-hover:bg-primary/10 group-hover:text-primary">
+                  <industry.icon
+                    className="h-6 w-6 grayscale transition-all duration-300 group-hover:scale-110 group-hover:grayscale-0"
+                    strokeWidth={1.5}
+                  />
+                </span>
                 <h3 className="font-display text-lg font-semibold transition-colors duration-300 group-hover:text-primary">
                   {industry.name}
                 </h3>

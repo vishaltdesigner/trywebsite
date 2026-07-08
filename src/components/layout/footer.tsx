@@ -3,6 +3,7 @@
 import { useState, type FormEvent, type SVGProps } from "react";
 import { Gem, ArrowRight } from "lucide-react";
 import { Magnetic } from "@/components/ui/magnetic";
+import { GelBlob } from "@/components/ui/gel-blob";
 
 function XIcon(props: SVGProps<SVGSVGElement>) {
   return (
@@ -149,7 +150,14 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="relative select-none overflow-hidden">
+      <div className="relative isolate select-none overflow-hidden">
+        <GelBlob
+          className="left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block"
+          size={480}
+          blur={90}
+          opacity={0.16}
+          colors={["#181b5e", "#38bdf8"]}
+        />
         <p
           aria-hidden="true"
           className="translate-y-[0.18em] whitespace-nowrap text-center font-display font-semibold leading-none"

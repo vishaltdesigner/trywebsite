@@ -1,19 +1,27 @@
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Reveal } from "@/components/ui/reveal";
+import { GelBlob } from "@/components/ui/gel-blob";
 
 export function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-primary py-24 text-white md:py-32"
+      className="relative isolate overflow-hidden bg-primary py-24 text-white md:py-32"
     >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-70"
-        style={{
-          background:
-            "radial-gradient(50% 60% at 15% 10%, rgba(56,189,248,0.25), transparent 70%), radial-gradient(45% 55% at 90% 90%, rgba(249,100,12,0.18), transparent 70%)",
-        }}
+      <GelBlob
+        className="-left-20 -top-24"
+        size={480}
+        blur={90}
+        opacity={0.6}
+        colors={["#7dd3fc", "#38bdf8"]}
+      />
+      <GelBlob
+        className="-bottom-32 -right-16 hidden sm:block"
+        size={420}
+        blur={90}
+        opacity={0.5}
+        colors={["#fdba74", "#f9640c"]}
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
@@ -39,6 +47,7 @@ export function Contact() {
               <a
                 href="mailto:hello@bluechipclicks.com"
                 data-cursor-hover
+                data-cursor-text="Email"
                 className="focus-ring group flex items-center gap-3 text-xl font-medium sm:text-2xl"
               >
                 <Mail className="h-5 w-5 text-orange" strokeWidth={1.75} />
@@ -59,6 +68,7 @@ export function Contact() {
               <a
                 href="mailto:hello@bluechipclicks.com"
                 data-cursor-hover
+                data-cursor-text="Let's talk"
                 className="focus-ring inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-8 text-sm font-semibold text-primary shadow-[0_8px_24px_-10px_rgba(0,0,0,0.4)] transition-transform hover:-translate-y-0.5"
               >
                 Start a Project
